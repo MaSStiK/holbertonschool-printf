@@ -37,7 +37,7 @@ int main(void)
 **Output:**
 ```text
 Hello World! Number: 42, Binary: 1100010
-Printed 39 characters (100%).
+Printed 41 characters (100%).
 ```
 
 ## Supported Format Specifiers
