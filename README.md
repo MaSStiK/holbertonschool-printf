@@ -108,7 +108,10 @@ flowchart TD
     I -- "'s'" --> J3["Call print_str (add to length)"]
     I -- "'d' or 'i'" --> J4["Call print_int (add to length)"]
     I -- "'u'" --> J5["Call print_unsigned (add to length)"]
-    I -- "'b', 'o', 'x', 'X'" --> J6["Call print_bases helper (add to length)"]
+    I -- "'b'" --> J6["Call print_binary (add to length)"]
+    I -- "'o'" --> J8["Call print_octal (add to length)"]
+    I -- "'x'" --> J9["Call print_hex with uppercase = 0 (add to length)"]
+    I -- "'X'" --> J10["Call print_hex with uppercase = 1 (add to length)"]
     I -- "Other (default)" --> J7["Print '%' and format[i + 1] (length += 2)"]
     J1 --> L["i++ (skip specifier)"]
     J2 --> L
