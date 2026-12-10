@@ -59,12 +59,12 @@ int _printf(const char *format, ...)
 				i++;
 				break;
 
-			case 'x': /* %o print lowercase hexadecimal */
+			case 'x': /* %x print lowercase hexadecimal */
 				length += print_hex(va_arg(args, unsigned int), 0);
 				i++;
 				break;
 
-			case 'X': /* %o print uppercase hexadecimal */
+			case 'X': /* %X print uppercase hexadecimal */
 				length += print_hex(va_arg(args, unsigned int), 1);
 				i++;
 				break;
