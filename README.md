@@ -61,6 +61,24 @@ Printed 41 characters (100%).
 - **`NULL` string (`%s`):** Prints `(null)` safely without crashing.
 - **`INT_MIN` (`%d`, `%i`):** `print_int` converts positive numbers to negative internally to avoid integer overflow.
 
+## Return Value
+
+- Returns the number of characters processed for output, excluding the terminating null byte of the format string.
+- Returns `-1` if an incomplete format specifier (a trailing `%`) is encountered.
+- Output produced before encountering a trailing `%` is not discarded.
+- Write errors are not reflected in the returned character count.
+
+## Known Limitations
+
+- Only the listed format specifiers are supported.
+- Format flags, field width, precision, and length modifiers are not supported.
+- The format string must be a valid, non-null, null-terminated string.
+- Variadic arguments must match the types expected by their corresponding format specifiers.
+- Unsupported format specifiers do not consume arguments, which may affect subsequent argument handling.
+- Write errors are not propagated to the caller.
+- Binary conversion assumes that `unsigned int` does not exceed 32 value bits.
+- Output is performed one character at a time without buffering.
+
 ## Files Overview
 
 | File | Description |
